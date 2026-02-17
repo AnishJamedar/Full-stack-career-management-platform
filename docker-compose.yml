@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: mern_funnel
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+  server:
+    build: ./server
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+      MONGO_URI: mongodb://mongo:27017/mern_funnel
+      JWT_SECRET: supersecretjwt
+      CLIENT_ORIGIN: http://localhost:5173
+      PORT: 4000
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongo
+    volumes:
+      - ./server:/app
+  client:
+    build: ./client
+    command: npm run dev -- --host 0.0.0.0
+    environment:
+      VITE_API_URL: http://localhost:4000
+    ports:
+      - '5173:5173'
+    depends_on:
+      - server
+    volumes:
+      - ./client:/app
+volumes:
+  mongo-data:

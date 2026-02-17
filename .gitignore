@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env
+.env
+*.local
+
+# build
+server/dist
+client/dist
+
+# editor
+.DS_Store
+.idea
+.vscode
